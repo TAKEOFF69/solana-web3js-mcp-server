@@ -76,6 +76,36 @@ npm start
    - "What's the current balance of address X?"
    - "Help me write and deploy a simple token contract on Solana devnet"
 
+## Usage with Codex
+
+Codex can run this MCP server over stdio after the project has been cloned, dependencies have been installed, and the server has been built:
+
+```bash
+git clone https://github.com/FrankGenGo/solana-web3js-mcp-server.git
+cd solana-web3js-mcp-server
+npm install
+npm run build
+```
+
+You can configure the server in your Codex MCP settings:
+
+```toml
+[mcp_servers.solana]
+command = "node"
+args = ["dist/index.js", "--transport=stdio"]
+cwd = "/absolute/path/to/solana-web3js-mcp-server"
+startup_timeout_sec = 20
+tool_timeout_sec = 120
+```
+
+Or add it from the Codex CLI:
+
+```bash
+codex mcp add solana -- node /absolute/path/to/solana-web3js-mcp-server/dist/index.js --transport=stdio
+```
+
+Restart Codex, then run `/mcp` to verify that the `solana` server is connected.
+
 ## Security Considerations
 
 - This server does NOT store private keys by default
